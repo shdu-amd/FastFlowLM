@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-vs18",
+      "displayName": "Windows Default (VS 2026)",
+      "description": "Local override of windows-default using Visual Studio 18 2026",
+      "inherits": "windows-default",
+      "generator": "Visual Studio 18 2026"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-vs18",
+      "displayName": "Windows Default Build (VS 2026)",
+      "description": "Build windows-vs18 preset in Release with parallel jobs",
+      "configurePreset": "windows-vs18",
+      "configuration": "Release",
+      "jobs": 4
+    }
+  ]
+}

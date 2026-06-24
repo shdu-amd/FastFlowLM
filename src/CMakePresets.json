@@ -41,7 +41,9 @@
       "generator": "Visual Studio 17 2022",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INSTALL_PREFIX": "C:/Program Files (x86)/flm",
+        "CMAKE_XCLBIN_PREFIX": "C:/Program Files (x86)/flm/bin"
       }
     }
   ],

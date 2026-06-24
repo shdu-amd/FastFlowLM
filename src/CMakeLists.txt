@@ -323,6 +323,8 @@ if(WIN32)
         COMMENT "Checking for remaining DLL dependencies"
         DEPENDS flm
     )
+    file(GLOB dll_libs "${CMAKE_SOURCE_DIR}/lib/*.dll")
+    install(FILES ${dll_libs} DESTINATION bin)
 else()
     if(NOT CMAKE_INSTALL_LIBDIR)
         set(CMAKE_INSTALL_LIBDIR "lib")
@@ -342,7 +344,11 @@ install(FILES model_list.json DESTINATION share/flm)
 
 # xclbins, which are loaded by shared libraries need to be in location
 # relative to the executable, so we install them to bin/xclbins
-install(DIRECTORY xclbins DESTINATION share/flm)
+if(WIN32)
+    install(DIRECTORY xclbins DESTINATION bin)
+else()
+    install(DIRECTORY xclbins DESTINATION share/flm)
+endif()
 
 if(NOT WIN32 AND NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr" AND NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr/local")
     install(CODE "
